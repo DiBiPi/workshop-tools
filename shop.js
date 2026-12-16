@@ -63,10 +63,17 @@ function normalize(value) {
   return value.toLocaleLowerCase('ru').replaceAll('ё', 'е');
 }
 
-function addButton(button, product) {
-  button.disabled = !product.stock;
-  button.textContent = product.stock ? 'В корзину' : 'Нет в наличии';
+function updateAddButton(button, product) {
+  const quantity = cart.get(product.id) || 0;
+  button.disabled = quantity >= product.stock;
+  button.textContent = product.stock && quantity ? 'В корзине: ' + quantity
+    : product.stock ? 'В корзину' : 'Нет в наличии';
   button.setAttribute('aria-label', product.stock ? 'В корзину: ' + product.name : 'Нет в наличии: ' + product.name);
+}
+
+function addButton(button, product) {
+  button.dataset.addProduct = product.id;
+  updateAddButton(button, product);
   button.onclick = () => changeQuantity(product.id, (cart.get(product.id) || 0) + 1);
 }
 
@@ -169,6 +176,9 @@ function renderCart() {
     cartItems.append(row);
   }
   document.querySelector('#cart-count').textContent = count;
+  for (const button of document.querySelectorAll('[data-add-product]')) {
+    updateAddButton(button, productById.get(button.dataset.addProduct));
+  }
   checkout.hidden = !count;
   if (!count) {
     const empty = document.createElement('p');
