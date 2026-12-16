@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171819">
+  <meta name="description" content="Магазин инструментов «Цех». Электроинструмент, оснастка, измерительные приборы и защита.">
+  <title>Цех — магазин инструментов</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="shop.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">К каталогу</a>
+  <header class="header">
+    <div class="shell topbar">
+      <a class="logo" href="./" aria-label="Цех, главная"><span aria-hidden="true">Ц</span><strong>ЦЕХ</strong><small>ИНСТРУМЕНТЫ</small></a>
+      <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#delivery">Получение</a></nav>
+      <button class="cart-open" id="cart-open" type="button"><span>Корзина</span><b id="cart-count">0</b></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <img src="assets/workshop.webp" width="1599" height="900" alt="" fetchpriority="high">
+      <div class="hero-inner">
+        <p class="hero-kicker">Для ремонта и мастерской</p>
+        <h1 id="hero-title">Инструменты<br>для работы</h1>
+        <p>От первой полки до ремонта всей квартиры.</p>
+        <a class="primary" href="#catalog">Открыть каталог <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Каталог</h2>
+      <div class="categories" id="categories" role="group" aria-label="Категории товаров">
+        <button type="button" data-category="all" aria-pressed="true">Все</button>
+        <button type="button" data-category="power" aria-pressed="false">Электроинструмент</button>
+        <button type="button" data-category="hand" aria-pressed="false">Ручной инструмент</button>
+        <button type="button" data-category="measure" aria-pressed="false">Измерение</button>
+        <button type="button" data-category="safety" aria-pressed="false">Защита</button>
+      </div>
+      <div class="toolbar">
+        <label class="search">Поиск<input id="search" type="search" placeholder="Например, шуруповёрт"></label>
+        <label class="sort">Сортировка<select id="sort"><option value="default">По умолчанию</option><option value="ascending">Сначала дешевле</option><option value="descending">Сначала дороже</option></select></label>
+        <label class="available"><input type="checkbox" id="available"> Только в наличии</label>
+      </div>
+      <p class="results" id="results" role="status"></p>
+      <div class="products" id="products"></div>
+      <template id="product-template">
+        <article class="product">
+          <button class="product-image" type="button"><img alt="" width="512" height="512" loading="lazy"></button>
+          <div class="product-body">
+            <p class="product-category"></p><h3 class="product-name"></h3><p class="product-spec"></p>
+            <div class="product-bottom"><strong class="product-price"></strong><button class="add" type="button"></button></div>
+          </div>
+        </article>
+      </template>
+      <noscript>Для показа каталога и корзины нужен JavaScript.</noscript>
+    </section>
+    <section class="delivery" id="delivery">
+      <h2>Получение заказа</h2>
+      <div><h3>Самовывоз</h3><p>Можно выбрать при оформлении демозаказа.</p></div>
+      <div><h3>Курьер</h3><p>В демо доставка стоит 490 ₽. Сумма пересчитывается в корзине.</p></div>
+    </section>
+  </main>
+  <footer class="shell footer"><strong>ЦЕХ</strong><span>Учебная витрина. Цены условные, покупка и оплата не проводятся.</span></footer>
+  <p class="sr-only" id="feedback" role="status" aria-atomic="true"></p>
+  <dialog id="cart" class="cart" aria-labelledby="cart-title">
+    <div class="dialog-head"><h2 id="cart-title">Корзина</h2><button class="close" type="button" data-close aria-label="Закрыть корзину">×</button></div>
+    <div id="cart-items"></div>
+    <form id="checkout" hidden>
+      <label for="shipping">Получение</label>
+      <select id="shipping" name="shipping"><option value="pickup">Самовывоз · бесплатно</option><option value="courier">Курьер · 490 ₽</option></select>
+      <div class="cart-total"><span>Итого</span> <strong id="cart-total"></strong></div>
+      <button class="primary checkout-button" type="submit">Оформить демозаказ</button>
+    </form>
+    <p id="order-status" role="status"></p>
+  </dialog>
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button class="close" type="button" data-close aria-label="Закрыть карточку">×</button></div>
+    <img id="detail-image" alt="" width="512" height="512">
+    <p id="detail-description"></p>
+    <div class="product-bottom"><strong id="detail-price"></strong><button class="add" id="detail-add" type="button"></button></div>
+  </dialog>
+</body>
+</html>
